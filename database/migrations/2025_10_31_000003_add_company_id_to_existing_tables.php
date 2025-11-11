@@ -1,0 +1,52 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('categories', function (Blueprint $table) {
+            $table->foreignId('company_id')->nullable()->constrained('companies')->after('id');
+        });
+
+        Schema::table('products', function (Blueprint $table) {
+            $table->foreignId('company_id')->nullable()->constrained('companies')->after('id');
+        });
+
+        Schema::table('sales', function (Blueprint $table) {
+            $table->foreignId('company_id')->nullable()->constrained('companies')->after('id');
+        });
+
+        Schema::table('sale_items', function (Blueprint $table) {
+            $table->foreignId('company_id')->nullable()->constrained('companies')->after('id');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('sale_items', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('company_id');
+        });
+
+        Schema::table('sales', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('company_id');
+        });
+
+        Schema::table('products', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('company_id');
+        });
+
+        Schema::table('categories', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('company_id');
+        });
+    }
+};
